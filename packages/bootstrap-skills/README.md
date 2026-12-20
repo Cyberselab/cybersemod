@@ -8,6 +8,10 @@
 
 在目标项目中使用 `$bootstrap-skills`，说明需要哪些应用、是否需要数据库，以及希望先看设计还是直接创建文件。
 
+初始化新项目时，Skill 会按实际技术栈裁剪协作规范模板，在项目根目录生成 `AGENTS.md`。已有文件会保留项目特有规则，仅补充本次初始化需要的兼容内容。
+
+Skill 独立采用语义化版本，版本号由 [SKILL.md](SKILL.md) 的 `metadata.version` 维护。首次生成的 `AGENTS.md` 会在首行注释中记录初始化版本，后续合并规则时保留该记录。
+
 **只规划目录**
 
 > 使用 $bootstrap-skills 规划一个包含 API、管理台和后台任务进程的项目。列出应用职责、共享模块及依赖方向，暂不创建文件。
@@ -43,6 +47,7 @@ packages/
 | 文档 | 内容 |
 | --- | --- |
 | [工作区规范](SKILL.md) | Bun workspaces、TypeScript 配置、依赖边界、Just 任务和交付检查 |
+| [项目协作模板](references/AGENTS.md) | 用户故事、开发边界、迁移与测试执行权限、验收和交付要求 |
 | [服务端组织](references/server.md) | CLI 与配置加载、HTTP 路由、业务和数据访问分层、Error 与 Exception、可执行文件构建 |
 | [前端组织](references/frontend.md) | React 路由与布局、页面与组件、请求客户端、状态管理、静态部署与内嵌交付 |
 | [测试规范](references/testing.md) | 用户故事与验收标准、Unit 和 E2E 的执行边界、测试库隔离与数据清理 |
