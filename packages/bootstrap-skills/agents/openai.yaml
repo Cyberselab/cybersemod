@@ -1,0 +1,4 @@
+interface:
+  display_name: "初始化 Bun Monorepo"
+  short_description: "按应用边界组织 Bun 工作区、服务端与前端，按需提取共用模块"
+  default_prompt: "使用 $bootstrap-skills 初始化一个带 API 和管理台的 Bun monorepo，按实际复用需求拆分模块。"
