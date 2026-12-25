@@ -18,7 +18,7 @@
 ```sh
 bun install
 bun run typecheck
-bun test ./packages
+bun run test
 bun run build
 bun run verify:packages
 ```
@@ -29,11 +29,14 @@ bun run verify:packages
 
 ```sh
 bun run example --help
-bun run example show demo --set port=4000 --uppercase
-bun run example show demo --config ./server.toml
+bun run example show demo
+bun run example show demo --config ./examples/basic/server.toml
+bun run example show demo --config ./examples/basic/server.toml --set port=4000 --uppercase
 ```
 
-示例 Schema 与业务 action 位于 [`examples/basic`](examples/basic)。也可设置 `EXAMPLE__SERVER__PORT=4000`；示例允许无配置文件，以 Schema 默认值启动。
+在仓库根目录运行以上命令。没有其他配置时，三次 `show` 输出的端口依次为默认值 `3000`、[示例配置](examples/basic/server.toml) 中的 `8080` 和命令行指定的 `4000`。设置环境变量 `EXAMPLE__SERVER__PORT=4100` 后，前两次输出变为 `4100`，最后一次仍为 `4000`。
+
+示例在 [core/config.ts](examples/basic/core/config.ts) 定义配置和校验规则，在 [show.action.ts](examples/basic/cli/actions/show.action.ts) 执行时加载配置。运行 `bun test ./examples/basic/tests/unit` 可单独验证默认值、覆盖顺序和非法端口处理。
 
 ## CI 与发布
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pre-release"
+  short_description: "Prepare version updates, release notes, and Git tags"
+  default_prompt: "Use $pre-release to prepare the next release for this repository."

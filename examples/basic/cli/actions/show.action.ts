@@ -1,13 +1,9 @@
 import type { CommandAction } from "@cyberselab/command/command";
 import { loadCommandConfig } from "@cyberselab/command/config";
-import { configSchema } from "../../config-schema.js";
+import { configOptions } from "../../core/config.js";
 
 export const showAction: CommandAction<{ uppercase?: boolean }> = async ({ command, options, args }) => {
-  const config = await loadCommandConfig(command, {
-    appName: "@example/server",
-    schema: configSchema,
-    file: { required: false },
-  });
+  const config = await loadCommandConfig(command, configOptions);
   const label = String(args[0]);
   console.log(JSON.stringify({ label: options.uppercase ? label.toUpperCase() : label, ...config }));
 };
